@@ -14,6 +14,7 @@ router.get('/', (req, res) => {
       'POST /api/upload/revenue',
       'POST /api/upload/buybox',
       'POST /api/upload/marketing',
+      'POST /api/upload/targets',
     ],
   });
 });
@@ -65,6 +66,11 @@ router.post('/buybox', upload.single('file'), (req, res, next) => {
 // POST /api/upload/marketing
 router.post('/marketing', upload.single('file'), (req, res, next) => {
   uploadController.uploadMarketing(req, res).catch(next);
+});
+
+// POST /api/upload/targets
+router.post('/targets', upload.single('file'), (req, res, next) => {
+  uploadController.uploadTargets(req, res).catch(next);
 });
 
 module.exports = router;

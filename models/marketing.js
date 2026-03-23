@@ -1,6 +1,58 @@
 const mongoose = require('mongoose');
 
-// Flexible schema for marketing - accepts any fields from uploaded file
-const marketingSchema = new mongoose.Schema({}, { strict: false });
+const { Schema } = mongoose;
 
-module.exports = mongoose.model('Marketing', marketingSchema);
+const marketingSchema = new Schema({
+  ASIN: Schema.Types.Mixed,
+  Brand: Schema.Types.Mixed,
+  'Product Sub Category': Schema.Types.Mixed,
+  'Vendor Confirmation %': Schema.Types.Mixed,
+  PO_received_amount: Schema.Types.Mixed,
+  PO_received_Units: Schema.Types.Mixed,
+  'Open POs': Schema.Types.Mixed,
+  Receive_Fill_Rate: Schema.Types.Mixed,
+  'Overall Vendor Lead Time (days)': Schema.Types.Mixed,
+  'Aged 90+ Days Sellable Inventory': Schema.Types.Mixed,
+  'Aged 90+ Days Sellable Units': Schema.Types.Mixed,
+  'Sellable Inventory Amount': Schema.Types.Mixed,
+  'Available Inventory': Schema.Types.Mixed,
+  'Unsellable On Hand Inventory Amount': Schema.Types.Mixed,
+  'Unsellable On Hand Units': Schema.Types.Mixed,
+  Date: Schema.Types.Mixed,
+  'Sales Channel': Schema.Types.Mixed,
+  in_stock_flag: Schema.Types.Mixed,
+  cumulative_instock_days: Schema.Types.Mixed,
+  day_of_month: Schema.Types.Mixed,
+  'Instock Rate': Schema.Types.Mixed,
+  'OOS Date': Schema.Types.Mixed,
+  total_sales: Schema.Types.Mixed,
+  total_units: Schema.Types.Mixed,
+  sell_through: Schema.Types.Mixed,
+  DOS: Schema.Types.Mixed,
+  min_available_qty: Schema.Types.Mixed,
+  max_available_qty: Schema.Types.Mixed,
+  Stock_Status: Schema.Types.Mixed,
+  'No/Low Stock wt Open POs': Schema.Types.Mixed,
+  'No/Low Stock wt no Open POs': Schema.Types.Mixed,
+  ads_sales: Schema.Types.Mixed,
+  ads_unit_sold: Schema.Types.Mixed,
+  ads_spend: Schema.Types.Mixed,
+  Impressions: Schema.Types.Mixed,
+  Clicks: Schema.Types.Mixed,
+  'Click-Thru Rate (CTR)': Schema.Types.Mixed,
+  'Cost Per Click (CPC)': Schema.Types.Mixed,
+  'Total Advertising Cost of Sales (ACOS)': Schema.Types.Mixed,
+  'Total Return on Advertising Spend (ROAS)': Schema.Types.Mixed,
+  CVR: Schema.Types.Mixed,
+  'Campaign Name': Schema.Types.Mixed,
+  'Campaign Type': Schema.Types.Mixed,
+  'Portfolio name': Schema.Types.Mixed,
+  'Product Name': Schema.Types.Mixed,
+  'Product Category': Schema.Types.Mixed,
+  'Pack Type': Schema.Types.Mixed,
+  'Pack Size': Schema.Types.Mixed,
+  'SC Ideal Price': Schema.Types.Mixed,
+  'VC Ideal Price': Schema.Types.Mixed,
+});
+
+module.exports = marketingSchema;

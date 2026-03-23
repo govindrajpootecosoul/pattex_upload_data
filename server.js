@@ -4,10 +4,11 @@ const path = require('path');
 const uploadRoutes = require('./routes/uploadRoutes');
 
 const app = express();
-const PORT = process.env.PORT || 5011;
+const PORT = process.env.PORT || 5012;
 
+// Base MongoDB connection string (cluster only, no hardcoded database name)
 const MONGODB_URI =
-  'mongodb+srv://govindrajpoot760:eeNGiiphEb2egn5u@cluster0.2ift0zy.mongodb.net/pattex?retryWrites=true&w=majority';
+  'mongodb+srv://govindrajpoot760:eeNGiiphEb2egn5u@cluster0.2ift0zy.mongodb.net/?retryWrites=true&w=majority';
 
 // Middleware
 app.use(express.json());
@@ -38,14 +39,15 @@ app.use((err, req, res, next) => {
 mongoose
   .connect(MONGODB_URI)
   .then(() => {
-    console.log('Connected to MongoDB (database: pattex)');
+    console.log('Connected to MongoDB cluster.');
     app.listen(PORT, () => {
       console.log(`Server running at http://localhost:${PORT}`);
       console.log('Upload endpoints:');
-      console.log('  POST http://localhost:' + PORT + '/api/upload/inventory');
-      console.log('  POST http://localhost:' + PORT + '/api/upload/revenue');
-      console.log('  POST http://localhost:' + PORT + '/api/upload/buybox');
-      console.log('  POST http://localhost:' + PORT + '/api/upload/marketing');
+      console.log('  POST http://localhost:' + PORT + '/api/upload/inventory?dbName=<your_db>');
+      console.log('  POST http://localhost:' + PORT + '/api/upload/revenue?dbName=<your_db>');
+      console.log('  POST http://localhost:' + PORT + '/api/upload/buybox?dbName=<your_db>');
+      console.log('  POST http://localhost:' + PORT + '/api/upload/marketing?dbName=<your_db>');
+      console.log('  POST http://localhost:' + PORT + '/api/upload/targets?dbName=<your_db>');
     });
   })
   .catch((err) => {
